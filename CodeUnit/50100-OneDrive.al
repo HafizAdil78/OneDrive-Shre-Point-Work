@@ -65,7 +65,17 @@ codeunit 50100 OneDriveHandler1
         // Send the HTTP request
         if HttpClient.Send(HttpRequestMessage, HttpResponseMessage) then begin
             // Log the status code for debugging
-            Message( '%1', 'Upload to OneDrive');
+            //Message('HTTP Status Code: %1', HttpResponseMessage.HttpStatusCode());
+
+            if HttpResponseMessage.IsSuccessStatusCode() then begin
+                HttpResponseMessage.Content.ReadAs(ResponseText);
+                JsonResponse.ReadFrom(ResponseText);
+                Message(ResponseText);
+            end else begin
+                //Report errors!
+                HttpResponseMessage.Content.ReadAs(ResponseText);
+                Error('Failed to upload files to OneDrive: %1 %2', HttpResponseMessage.HttpStatusCode(), ResponseText);
+            end;
         end else
             Error('Failed to send HTTP request to OneDrive');
     end;

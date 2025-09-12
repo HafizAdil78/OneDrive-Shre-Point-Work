@@ -2,7 +2,7 @@ page 50100 OneDrive
 {
     PageType = Card;
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Documents;
     SourceTable = OneDrive;
 
     layout
